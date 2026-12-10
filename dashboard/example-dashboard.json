@@ -1,0 +1,1469 @@
+{
+ "meta": {
+  "name": "Harbor",
+  "kind": "Program",
+  "status": "In flight",
+  "revision": 2,
+  "updated": "2026-12-14",
+  "example": true,
+  "asOf": "2026-12-14"
+ },
+ "theme": {
+  "mode": "auto"
+ },
+ "views": [
+  {
+   "id": "status",
+   "group": "Today",
+   "label": "Program status",
+   "badge": {
+    "text": "1 at risk",
+    "tone": "warn"
+   },
+   "title": "Program status",
+   "subtitle": "Where Harbor stands as of the last write to the repository, December 14 at 16:20.",
+   "sources": [
+    "05-plan/",
+    "06-ridac/",
+    "07-execution/",
+    "08-reporting/metrics.md",
+    "09-log/"
+   ],
+   "updated": "2026-12-14",
+   "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Overall",
+       "value": "Green",
+       "note": "Leadership status, Dec 10",
+       "tone": "good"
+      },
+      {
+       "label": "Tables mapped",
+       "value": "14 of 42",
+       "note": "Up from 0 last week"
+      },
+      {
+       "label": "Open risks",
+       "value": "2",
+       "note": "Both owned"
+      },
+      {
+       "label": "Open actions",
+       "value": "2",
+       "note": "1 of 3 done"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "title": "At risk: UAT environment ready by December 18",
+     "body": [
+      "UAT is blocked on Northbeam sandbox credentials, which are needed by December 18. Issue #2 is in progress with Grace Kim."
+     ]
+    },
+    {
+     "type": "timeline",
+     "title": "Milestones",
+     "items": [
+      {
+       "label": "Pipeline 0.1 released",
+       "date": "2026-12-04",
+       "state": "done",
+       "note": "Nightly extract, no transform"
+      },
+      {
+       "label": "UAT environment ready",
+       "date": "2026-12-18",
+       "state": "next",
+       "note": "At risk"
+      },
+      {
+       "label": "Schema mapping complete",
+       "date": "2027-01-08",
+       "note": "On track"
+      },
+      {
+       "label": "UAT sign-off",
+       "date": "2027-01-29"
+      },
+      {
+       "label": "Final cutover",
+       "date": "2027-02-13"
+      }
+     ]
+    },
+    {
+     "type": "updates",
+     "title": "Latest from the log",
+     "items": [
+      {
+       "date": "2026-12-14",
+       "title": "Ingest · harbor-tracker-2026-12-14.xlsx",
+       "counts": {
+        "Written": 2,
+        "Held": 0
+       },
+       "summary": "Claude, governed session with Christopher Sullivan. Data mapping marked Started; 14 of 42 tables mapped. No write-back."
+      }
+     ]
+    }
+   ],
+   "icon": "pulse"
+  },
+  {
+   "id": "executive",
+   "group": "Reports",
+   "label": "Executive",
+   "badge": {
+    "text": "Monthly",
+    "tone": "muted"
+   },
+   "title": "Executive view",
+   "subtitle": "Overall status, value delivered and anything that needs an executive decision. The monthly bulletin hasn't been drafted yet.",
+   "sources": [
+    "01-charter/",
+    "05-plan/milestones.md",
+    "06-ridac/",
+    "07-execution/releases.md",
+    "08-reporting/leadership/",
+    "08-reporting/metrics.md"
+   ],
+   "updated": "2026-12-14",
+   "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Overall",
+       "value": "Green",
+       "tone": "good"
+      },
+      {
+       "label": "Next milestone",
+       "value": "Dec 18",
+       "note": "UAT environment ready, at risk",
+       "tone": "warn"
+      },
+      {
+       "label": "Final cutover",
+       "value": "Feb 13",
+       "note": "Q1 2027 target"
+      },
+      {
+       "label": "Decisions needed",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "type": "summary",
+     "title": "Executive summary",
+     "note": "Synthesized from the repository · Dec 14",
+     "body": [
+      "Harbor is **green and on track** to retire the legacy order system at final cutover on February 13, 2027, ahead of the end of vendor support in the second quarter of 2027.",
+      "The first data pipeline is now extracting order history nightly, and 14 of the 42 legacy tables have been mapped, which advances the program's goal of eliminating the manual re-keying that costs about 40 staff hours each week and causes 62 percent of shipping errors.",
+      "The one item on watch is the readiness of the UAT environment on December 18, which depends on Northbeam delivering sandbox credentials.",
+      "**No leadership support is needed** at this time, and the program will measure its benefits 90 days after cutover."
+     ],
+     "ask": {
+      "text": "None needed",
+      "tone": "good"
+     }
+    },
+    {
+     "type": "text",
+     "span": 7,
+     "title": "Why Harbor",
+     "body": [
+      "Every order, past and present, lives on one modern platform, and fulfillment runs through Northbeam without anyone re-keying data between systems.",
+      "The legacy order system's vendor support ends in Q2 2027. Re-keying costs about 40 staff hours a week and causes most shipping errors."
+     ]
+    },
+    {
+     "type": "kv",
+     "span": 5,
+     "title": "North star",
+     "items": [
+      [
+       "Metric",
+       "Orders flowing end to end with zero manual re-keying"
+      ],
+      [
+       "Re-keyed orders a week",
+       "About 1,900 today; target 0"
+      ],
+      [
+       "Errors from re-keying",
+       "62% today; target under 5%"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "ROI plan",
+     "note": "Measured 90 days after final cutover",
+     "columns": [
+      "Benefit",
+      "Measure",
+      "Baseline",
+      "Target"
+     ],
+     "rows": [
+      [
+       "Remove manual re-keying",
+       "Staff hours re-keying each week",
+       "About 40",
+       "0"
+      ],
+      [
+       "Fewer shipping errors",
+       "Share of errors traced to re-keying",
+       "62%",
+       "Under 5%"
+      ],
+      [
+       "Retire legacy system",
+       "Legacy support contract",
+       "Renews Q2 2027",
+       "Not renewed"
+      ]
+     ],
+     "source": "01-charter/roi-plan.md"
+    }
+   ],
+   "icon": "briefcase"
+  },
+  {
+   "id": "leadership",
+   "group": "Reports",
+   "label": "Leadership",
+   "badge": {
+    "text": "Twice a month",
+    "tone": "muted"
+   },
+   "title": "Leadership update",
+   "subtitle": "From the December 10 leadership status and the workstream tracker.",
+   "sources": [
+    "08-reporting/leadership/",
+    "07-execution/workstreams.md"
+   ],
+   "updated": "2026-12-14",
+   "blocks": [
+    {
+     "type": "kv",
+     "span": 5,
+     "title": "December 10 status",
+     "items": [
+      [
+       "Overall",
+       "Green"
+      ],
+      [
+       "Progress",
+       "Pipeline 0.1 is extracting nightly. Data mapping starts next week."
+      ],
+      [
+       "Watch",
+       "UAT environment depends on Northbeam sandbox credentials."
+      ],
+      [
+       "Ask",
+       "None this week."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "span": 7,
+     "title": "Workstreams",
+     "columns": [
+      "Workstream",
+      "Lead",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Data mapping",
+       "Tom Alvarez",
+       {
+        "text": "Started",
+        "tone": "info"
+       }
+      ],
+      [
+       "Pipeline build",
+       "Priya Shah",
+       {
+        "text": "In progress",
+        "tone": "info"
+       }
+      ],
+      [
+       "UAT",
+       "Grace Kim",
+       {
+        "text": "Blocked on Northbeam credentials",
+        "tone": "crit"
+       }
+      ],
+      [
+       "Cutover planning",
+       "Priya Shah",
+       {
+        "text": "Not started",
+        "tone": "muted"
+       }
+      ]
+     ],
+     "source": "07-execution/workstreams.md"
+    }
+   ],
+   "icon": "flag"
+  },
+  {
+   "id": "work",
+   "group": "Reports",
+   "label": "Work management",
+   "badge": {
+    "text": "Weekly",
+    "tone": "muted"
+   },
+   "title": "Work management",
+   "subtitle": "A mirror of GitHub Issues in harbor-demo, which stays the source of truth.",
+   "sources": [
+    "07-execution/work-items.md",
+    "05-plan/wbs.md",
+    "08-reporting/metrics.md"
+   ],
+   "updated": "2026-12-14",
+   "blocks": [
+    {
+     "type": "table",
+     "span": 7,
+     "title": "Work items",
+     "columns": [
+      "Issue",
+      "Title",
+      "Owner",
+      "Status"
+     ],
+     "rows": [
+      [
+       "#1",
+       "Map the legacy order schema to the new platform",
+       "Tom Alvarez",
+       {
+        "text": "New",
+        "tone": "muted"
+       }
+      ],
+      [
+       "#2",
+       "Stand up the UAT environment",
+       "Grace Kim",
+       {
+        "text": "In progress",
+        "tone": "info"
+       }
+      ],
+      [
+       "#3",
+       "Draft the cutover runbook",
+       "Priya Shah",
+       {
+        "text": "New",
+        "tone": "muted"
+       }
+      ],
+      [
+       "#4",
+       "Load-test the Northbeam fulfillment API",
+       "Tom Alvarez",
+       {
+        "text": "New",
+        "tone": "muted"
+       }
+      ],
+      [
+       "#5",
+       "Define the rollout waves",
+       "Christopher Sullivan",
+       {
+        "text": "New",
+        "tone": "muted"
+       }
+      ]
+     ],
+     "source": "07-execution/work-items.md"
+    },
+    {
+     "type": "table",
+     "span": 5,
+     "title": "Metrics",
+     "columns": [
+      "Metric",
+      "Last week",
+      "This week"
+     ],
+     "rows": [
+      [
+       "Tables mapped",
+       "0 of 42",
+       "14 of 42"
+      ],
+      [
+       "Open risks",
+       "2",
+       "2"
+      ],
+      [
+       "Open actions",
+       "3",
+       "2"
+      ]
+     ],
+     "source": "08-reporting/metrics.md"
+    },
+    {
+     "type": "table",
+     "title": "Work breakdown structure",
+     "note": "Ratified at kickoff",
+     "columns": [
+      "Level",
+      "ID",
+      "Title",
+      "Area"
+     ],
+     "rows": [
+      [
+       "Epic",
+       "HB-1",
+       "Data migration",
+       "Harbor > Data"
+      ],
+      [
+       "Feature",
+       "HB-1.1",
+       "Order schema mapping",
+       "Harbor > Data"
+      ],
+      [
+       "Story",
+       "HB-1.1.1",
+       "Map the legacy order schema",
+       "Harbor > Data"
+      ],
+      [
+       "Story",
+       "HB-1.1.2",
+       "Map the returns tables",
+       "Harbor > Data"
+      ],
+      [
+       "Feature",
+       "HB-1.2",
+       "Environments",
+       "Harbor > Platform"
+      ],
+      [
+       "Story",
+       "HB-1.2.1",
+       "Stand up the UAT environment",
+       "Harbor > Platform"
+      ],
+      [
+       "Epic",
+       "HB-2",
+       "Cutover and rollout",
+       "Harbor > Release"
+      ],
+      [
+       "Feature",
+       "HB-2.1",
+       "Cutover plan and runbook",
+       "Harbor > Release"
+      ],
+      [
+       "Story",
+       "HB-2.1.1",
+       "Load-test the fulfillment API",
+       "Harbor > Release"
+      ],
+      [
+       "Feature",
+       "HB-2.2",
+       "Two-wave rollout",
+       "Harbor > Release"
+      ]
+     ],
+     "source": "05-plan/wbs.md"
+    }
+   ],
+   "icon": "board"
+  },
+  {
+   "id": "team",
+   "group": "Reports",
+   "label": "Team",
+   "badge": {
+    "text": "Daily",
+    "tone": "muted"
+   },
+   "title": "Team view",
+   "subtitle": "Open actions, issues and work in progress for the delivery team.",
+   "sources": [
+    "06-ridac/actions.md",
+    "06-ridac/issues.md",
+    "07-execution/work-items.md"
+   ],
+   "updated": "2026-12-14",
+   "blocks": [
+    {
+     "type": "table",
+     "span": 7,
+     "title": "Open actions",
+     "columns": [
+      "ID",
+      "Action",
+      "Owner",
+      "Due"
+     ],
+     "rows": [
+      [
+       "A-002",
+       "Book steering dates through February",
+       "Christopher Sullivan",
+       "2026-12-18"
+      ],
+      [
+       "A-003",
+       "Approve the January change freeze dates",
+       "Marcus Bell",
+       "2026-12-19"
+      ]
+     ],
+     "source": "06-ridac/actions.md"
+    },
+    {
+     "type": "list",
+     "span": 5,
+     "title": "In progress and blocked",
+     "items": [
+      {
+       "text": "#2 Stand up the UAT environment (Grace Kim)",
+       "tag": {
+        "text": "In progress",
+        "tone": "info"
+       }
+      },
+      {
+       "text": "I-001 Test data refresh takes 6 hours (Grace Kim)",
+       "tag": {
+        "text": "Open issue",
+        "tone": "warn"
+       }
+      }
+     ]
+    }
+   ],
+   "icon": "users"
+  },
+  {
+   "id": "timeline",
+   "group": "Program",
+   "label": "Timeline",
+   "icon": "gantt",
+   "title": "Timeline",
+   "subtitle": "Planned dates from the WBS, with milestones and dependencies. Status and owners come from the work item mirror.",
+   "sources": [
+    "05-plan/wbs.md",
+    "05-plan/milestones.md",
+    "05-plan/dependencies.md",
+    "07-execution/work-items.md",
+    "07-execution/releases.md"
+   ],
+   "updated": "2026-12-14",
+   "blocks": [
+    {
+     "type": "gantt",
+     "sources": [
+      "05-plan/wbs.md",
+      "05-plan/milestones.md",
+      "05-plan/dependencies.md"
+     ],
+     "items": [
+      {
+       "id": "HB",
+       "title": "Harbor order platform migration",
+       "level": "project",
+       "start": "2026-12-01",
+       "end": "2027-02-13"
+      },
+      {
+       "id": "HB-1",
+       "title": "Data migration",
+       "level": "epic",
+       "parent": "HB",
+       "start": "2026-12-01",
+       "end": "2027-01-08"
+      },
+      {
+       "id": "HB-1.1",
+       "title": "Order schema mapping",
+       "level": "feature",
+       "parent": "HB-1",
+       "start": "2026-12-14",
+       "end": "2027-01-08"
+      },
+      {
+       "id": "HB-1.1.1",
+       "title": "Map the legacy order schema",
+       "level": "story",
+       "parent": "HB-1.1",
+       "start": "2026-12-14",
+       "end": "2027-01-04",
+       "status": "new",
+       "owner": "Tom Alvarez",
+       "issue": "#1"
+      },
+      {
+       "id": "HB-1.1.2",
+       "title": "Map the returns tables",
+       "level": "story",
+       "parent": "HB-1.1",
+       "start": "2027-01-04",
+       "end": "2027-01-08",
+       "status": "new",
+       "note": "Mapped last, per R-001"
+      },
+      {
+       "id": "HB-1.2",
+       "title": "Environments",
+       "level": "feature",
+       "parent": "HB-1",
+       "start": "2026-12-01",
+       "end": "2026-12-18"
+      },
+      {
+       "id": "HB-1.2.1",
+       "title": "Stand up the UAT environment",
+       "level": "story",
+       "parent": "HB-1.2",
+       "start": "2026-12-01",
+       "end": "2026-12-18",
+       "status": "in-progress",
+       "owner": "Grace Kim",
+       "issue": "#2",
+       "note": "Blocked on Northbeam sandbox credentials; milestone at risk"
+      },
+      {
+       "id": "HB-2",
+       "title": "Cutover and rollout",
+       "level": "epic",
+       "parent": "HB",
+       "start": "2027-01-04",
+       "end": "2027-02-13"
+      },
+      {
+       "id": "HB-2.1",
+       "title": "Cutover plan and runbook",
+       "level": "feature",
+       "parent": "HB-2",
+       "start": "2027-01-04",
+       "end": "2027-02-05",
+       "status": "new",
+       "owner": "Priya Shah",
+       "issue": "#3"
+      },
+      {
+       "id": "HB-2.1.1",
+       "title": "Load-test the fulfillment API",
+       "level": "story",
+       "parent": "HB-2.1",
+       "start": "2027-01-11",
+       "end": "2027-01-22",
+       "status": "new",
+       "owner": "Tom Alvarez",
+       "issue": "#4"
+      },
+      {
+       "id": "HB-2.2",
+       "title": "Two-wave rollout",
+       "level": "feature",
+       "parent": "HB-2",
+       "start": "2027-01-25",
+       "end": "2027-02-13",
+       "status": "new",
+       "owner": "Christopher Sullivan",
+       "issue": "#5"
+      }
+     ],
+     "milestones": [
+      {
+       "title": "Pipeline 0.1 released",
+       "date": "2026-12-04",
+       "status": "done"
+      },
+      {
+       "title": "UAT environment ready",
+       "date": "2026-12-18",
+       "status": "at-risk"
+      },
+      {
+       "title": "Schema mapping complete",
+       "date": "2027-01-08",
+       "status": "on-track"
+      },
+      {
+       "title": "UAT sign-off",
+       "date": "2027-01-29",
+       "status": "not-started"
+      },
+      {
+       "title": "Final cutover",
+       "date": "2027-02-13",
+       "status": "not-started"
+      }
+     ],
+     "dependencies": [
+      {
+       "title": "Northbeam sandbox credentials",
+       "on": "Northbeam",
+       "date": "2026-12-18"
+      },
+      {
+       "title": "Change freeze calendar",
+       "on": "Operations",
+       "date": "2027-01-05"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "group": "Program",
+   "label": "Plan and scope",
+   "title": "Plan and scope",
+   "sources": [
+    "01-charter/",
+    "05-plan/"
+   ],
+   "blocks": [
+    {
+     "type": "kv",
+     "title": "Charter",
+     "items": [
+      [
+       "Program lead",
+       "Christopher Sullivan"
+      ],
+      [
+       "Sponsor",
+       "Marcus Bell, VP Operations"
+      ],
+      [
+       "Target",
+       "Final cutover in Q1 2027"
+      ],
+      [
+       "North star",
+       "Orders flowing end to end with zero manual re-keying"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "span": 6,
+     "title": "In scope",
+     "items": [
+      "Migrate order history (2016 to present) and live order data to the cloud data platform",
+      "Integrate fulfillment with the Northbeam fulfillment API",
+      "Retire the legacy order database after final cutover"
+     ]
+    },
+    {
+     "type": "list",
+     "span": 6,
+     "title": "Out of scope",
+     "items": [
+      "Changes to the customer-facing storefront",
+      "Returns processing redesign (a separate program in 2027)"
+     ]
+    },
+    {
+     "type": "table",
+     "span": 7,
+     "title": "Roadmap",
+     "columns": [
+      "Phase",
+      "Dates",
+      "Outcome"
+     ],
+     "rows": [
+      [
+       "Mapping and build",
+       "Dec 2026 to Jan 2027",
+       "Mapped schema, working pipeline"
+      ],
+      [
+       "UAT",
+       "Jan 2027",
+       "Signed-off test results"
+      ],
+      [
+       "Cutover",
+       "Feb 2027",
+       "Live on new platform"
+      ]
+     ],
+     "source": "05-plan/roadmap.md"
+    },
+    {
+     "type": "table",
+     "span": 5,
+     "title": "Dependencies",
+     "columns": [
+      "Dependency",
+      "On",
+      "Needed by"
+     ],
+     "rows": [
+      [
+       "Northbeam sandbox credentials",
+       "Northbeam",
+       "2026-12-18"
+      ],
+      [
+       "Change freeze calendar",
+       "Operations",
+       "2027-01-05"
+      ]
+     ],
+     "source": "05-plan/dependencies.md"
+    }
+   ],
+   "icon": "map"
+  },
+  {
+   "id": "ridac",
+   "group": "Program",
+   "label": "RIDAC log",
+   "title": "RIDAC log",
+   "subtitle": "Risks, issues, decisions, actions and changes.",
+   "sources": [
+    "06-ridac/"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "title": "Risks",
+     "columns": [
+      "ID",
+      "Risk",
+      "Likelihood",
+      "Impact",
+      "Owner",
+      "Response"
+     ],
+     "rows": [
+      [
+       "R-001",
+       "Legacy returns data uses inconsistent formats",
+       "Medium",
+       "High",
+       "Tom Alvarez",
+       "Map returns tables last; add validation rules"
+      ],
+      [
+       "R-002",
+       "Key data engineer is shared with another program in January",
+       "Medium",
+       "Medium",
+       "Priya Shah",
+       "Agree a January allocation with that program"
+      ]
+     ],
+     "source": "06-ridac/risks.md"
+    },
+    {
+     "type": "table",
+     "span": 7,
+     "title": "Decisions",
+     "columns": [
+      "ID",
+      "Decision",
+      "Date",
+      "Made by"
+     ],
+     "rows": [
+      [
+       "D-001",
+       "Use the company's standard cloud data platform (ADR-001)",
+       "2026-10-02",
+       "Marcus Bell"
+      ],
+      [
+       "D-002",
+       "Freeze legacy schema changes from 2027-01-05",
+       "2026-12-01",
+       "Marcus Bell"
+      ]
+     ],
+     "source": "06-ridac/decisions.md"
+    },
+    {
+     "type": "table",
+     "span": 5,
+     "title": "Issues",
+     "columns": [
+      "ID",
+      "Issue",
+      "Owner",
+      "Status"
+     ],
+     "rows": [
+      [
+       "I-001",
+       "Test data refresh takes 6 hours",
+       "Grace Kim",
+       {
+        "text": "Open",
+        "tone": "warn"
+       }
+      ]
+     ],
+     "source": "06-ridac/issues.md"
+    },
+    {
+     "type": "table",
+     "span": 7,
+     "title": "Actions",
+     "columns": [
+      "ID",
+      "Action",
+      "Owner",
+      "Due",
+      "Status"
+     ],
+     "rows": [
+      [
+       "A-001",
+       "Share the data dictionary for the legacy order system",
+       "Tom Alvarez",
+       "2026-12-11",
+       {
+        "text": "Done",
+        "tone": "good"
+       }
+      ],
+      [
+       "A-002",
+       "Book steering dates through February",
+       "Christopher Sullivan",
+       "2026-12-18",
+       {
+        "text": "Open",
+        "tone": "info"
+       }
+      ],
+      [
+       "A-003",
+       "Approve the January change freeze dates",
+       "Marcus Bell",
+       "2026-12-19",
+       {
+        "text": "Open",
+        "tone": "info"
+       }
+      ]
+     ],
+     "source": "06-ridac/actions.md"
+    },
+    {
+     "type": "table",
+     "span": 5,
+     "title": "Changes",
+     "note": "Changes to an agreed baseline",
+     "columns": [
+      "ID",
+      "Change",
+      "Baseline"
+     ],
+     "rows": [],
+     "source": "06-ridac/changes.md"
+    }
+   ],
+   "icon": "shield"
+  },
+  {
+   "id": "stakeholders",
+   "group": "Program",
+   "label": "Stakeholders",
+   "title": "Stakeholders",
+   "sources": [
+    "02-stakeholders/"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "title": "People",
+     "columns": [
+      "Name",
+      "Role",
+      "Organization",
+      "Stance",
+      "Engagement"
+     ],
+     "rows": [
+      [
+       "Christopher Sullivan",
+       "Program lead",
+       "Harbor",
+       "—",
+       "—"
+      ],
+      [
+       "Marcus Bell",
+       "Sponsor, VP Operations",
+       "Harbor",
+       {
+        "text": "Promoter",
+        "tone": "good"
+       },
+       "Steering every two weeks; leadership view"
+      ],
+      [
+       "Priya Shah",
+       "Engineering lead",
+       "Harbor",
+       {
+        "text": "Promoter",
+        "tone": "good"
+       },
+       "Weekly sync"
+      ],
+      [
+       "Tom Alvarez",
+       "Data engineer",
+       "Harbor",
+       {
+        "text": "Defender",
+        "tone": "info"
+       },
+       "Weekly sync; check in on data mapping"
+      ],
+      [
+       "Grace Kim",
+       "QA lead",
+       "Harbor",
+       {
+        "text": "Defender",
+        "tone": "info"
+       },
+       "Weekly sync; check in on UAT"
+      ],
+      [
+       "Lee Hart",
+       "Account manager",
+       "Northbeam Integrations",
+       {
+        "text": "Latent",
+        "tone": "muted"
+       },
+       "Monthly commercial check-in"
+      ]
+     ],
+     "source": "02-stakeholders/stakeholder-map.md"
+    },
+    {
+     "type": "cards",
+     "span": 6,
+     "cols": 3,
+     "title": "Communication plan",
+     "items": [
+      {
+       "eyebrow": "Every other Tuesday",
+       "title": "Steering",
+       "body": "Christopher Sullivan, for Marcus Bell, leads and Northbeam"
+      },
+      {
+       "eyebrow": "Daily",
+       "title": "Developer sync",
+       "body": "Priya Shah, for engineering"
+      },
+      {
+       "eyebrow": "Weekly, Thursday",
+       "title": "Leadership status",
+       "body": "Christopher Sullivan, for operations leadership"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "span": 6,
+     "title": "RACI",
+     "columns": [
+      "Area",
+      "R",
+      "A",
+      "C",
+      "I"
+     ],
+     "rows": [
+      [
+       "Data mapping",
+       "Tom Alvarez",
+       "Priya Shah",
+       "Grace Kim",
+       "Christopher Sullivan"
+      ],
+      [
+       "UAT",
+       "Grace Kim",
+       "Priya Shah",
+       "Northbeam",
+       "Marcus Bell"
+      ],
+      [
+       "Cutover plan",
+       "Priya Shah",
+       "Christopher Sullivan",
+       "Tom Alvarez",
+       "Marcus Bell"
+      ],
+      [
+       "Rollout",
+       "Christopher Sullivan",
+       "Marcus Bell",
+       "Priya Shah",
+       "Steering"
+      ]
+     ],
+     "source": "02-stakeholders/raci.md"
+    }
+   ],
+   "icon": "people"
+  },
+  {
+   "id": "design",
+   "group": "Program",
+   "label": "Requirements and design",
+   "title": "Requirements and design",
+   "sources": [
+    "03-requirements/",
+    "04-architecture/"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "span": 6,
+     "title": "Functional",
+     "columns": [
+      "ID",
+      "Requirement"
+     ],
+     "rows": [
+      [
+       "F-01",
+       "All orders since 2016 are queryable on the new platform with the same totals as legacy."
+      ],
+      [
+       "F-02",
+       "New orders flow to Northbeam for fulfillment within 5 minutes."
+      ],
+      [
+       "F-03",
+       "Fulfillment status flows back from Northbeam to the order record."
+      ]
+     ],
+     "source": "03-requirements/functional.md"
+    },
+    {
+     "type": "table",
+     "span": 6,
+     "title": "Non-functional",
+     "columns": [
+      "ID",
+      "Requirement"
+     ],
+     "rows": [
+      [
+       "N-01",
+       "Cutover downtime under 4 hours per wave."
+      ],
+      [
+       "N-02",
+       "Order data encrypted at rest and in transit."
+      ],
+      [
+       "N-03",
+       "Peak load: 12,000 orders an hour without degradation."
+      ]
+     ],
+     "source": "03-requirements/non-functional.md"
+    },
+    {
+     "type": "text",
+     "span": 7,
+     "title": "System design",
+     "body": [
+      "Legacy order DB → nightly extract → transform (mapping rules) → cloud data platform → Northbeam fulfillment API.",
+      "Live orders after cutover write directly to the platform; Northbeam posts status back by webhook."
+     ]
+    },
+    {
+     "type": "kv",
+     "span": 5,
+     "title": "ADR-001 · Accepted 2026-10-02",
+     "items": [
+      [
+       "Decision",
+       "Use the company's standard cloud data platform"
+      ],
+      [
+       "Why",
+       "Existing support team, security approvals, lower run cost"
+      ],
+      [
+       "Trade-off",
+       "Less control over peak write performance; covered by N-03 load testing"
+      ]
+     ]
+    }
+   ],
+   "icon": "layers"
+  },
+  {
+   "id": "systems",
+   "group": "Setup",
+   "label": "Systems and access",
+   "title": "Systems and access",
+   "subtitle": "Where the context lives, and what each tool may write after approval.",
+   "sources": [
+    "AGENTS.md"
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "cols": 2,
+     "title": "Where things live",
+     "items": [
+      {
+       "title": "OneDrive · Harbor/harbor-program",
+       "body": "The shared context repository. Synced to each team member's machine; agents work in the synced folder.",
+       "tags": [
+        {
+         "text": "Write on approval",
+         "tone": "accent"
+        }
+       ]
+      },
+      {
+       "title": "GitHub Issues · harbor-demo",
+       "body": "Source of truth for work items, standing in for Azure DevOps or Jira. The agent may comment and change a status label; it never creates, closes or deletes issues.",
+       "tags": [
+        {
+         "text": "Write on approval",
+         "tone": "accent"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "cols": 3,
+     "title": "Who and what may write",
+     "items": [
+      {
+       "eyebrow": "Governed sessions",
+       "title": "Christopher Sullivan, Priya Shah, Marcus Bell",
+       "body": "Through Claude or an OpenCode agent"
+      },
+      {
+       "eyebrow": "Any other session",
+       "title": "Read and propose",
+       "body": "Never write"
+      },
+      {
+       "eyebrow": "Enforced by",
+       "title": "OneDrive sharing permissions",
+       "body": "AGENTS.md sets the rules; permissions enforce them",
+       "tone": "good"
+      }
+     ]
+    }
+   ],
+   "icon": "plug"
+  },
+  {
+   "id": "repo",
+   "group": "Setup",
+   "label": "Repository",
+   "title": "Repository",
+   "sources": [
+    "AGENTS.md",
+    "README.md"
+   ],
+   "blocks": [
+    {
+     "type": "tree",
+     "title": "Folders",
+     "items": [
+      {
+       "path": "AGENTS.md",
+       "purpose": "Rules every agent reads first",
+       "tags": [
+        "Rules"
+       ]
+      },
+      {
+       "path": "00-intake/",
+       "purpose": "Artifacts waiting to be parsed",
+       "tags": [
+        {
+         "text": "Ingest",
+         "tone": "accent"
+        }
+       ]
+      },
+      {
+       "path": "01-charter/",
+       "purpose": "Vision, scope, north-star metric, ROI plan"
+      },
+      {
+       "path": "02-stakeholders/",
+       "purpose": "Contacts, stakeholder map, RACI, communication plan",
+       "tags": [
+        {
+         "text": "Readback",
+         "tone": "accent"
+        }
+       ]
+      },
+      {
+       "path": "03-requirements/",
+       "purpose": "Functional, non-functional, journeys"
+      },
+      {
+       "path": "04-architecture/",
+       "purpose": "System design, decision records, tech debt"
+      },
+      {
+       "path": "05-plan/",
+       "purpose": "WBS, roadmap, milestones, dependencies"
+      },
+      {
+       "path": "06-ridac/",
+       "purpose": "Risks, issues, decisions, actions, changes",
+       "tags": [
+        {
+         "text": "Readback",
+         "tone": "accent"
+        }
+       ]
+      },
+      {
+       "path": "07-execution/",
+       "purpose": "Workstreams, work item mirror, releases",
+       "tags": [
+        {
+         "text": "Readback",
+         "tone": "accent"
+        }
+       ]
+      },
+      {
+       "path": "08-reporting/",
+       "purpose": "Four reporting levels, and this dashboard",
+       "tags": [
+        "For people"
+       ]
+      },
+      {
+       "path": "09-log/",
+       "purpose": "Every agent write and hold, with its source",
+       "tags": [
+        "Audit"
+       ]
+      },
+      {
+       "path": "10-skills/",
+       "purpose": "Skills specific to Harbor"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "cols": 4,
+     "title": "Program skills",
+     "items": [
+      {
+       "title": "burndown-chart",
+       "body": "Story burndown from the work item mirror"
+      },
+      {
+       "title": "exec-report-out",
+       "body": "Monthly executive bulletin"
+      },
+      {
+       "title": "standup-talking-points",
+       "body": "Five bullets or fewer for the daily standup"
+      },
+      {
+       "title": "status-dashboard",
+       "body": "One-page status for leadership"
+      }
+     ]
+    }
+   ],
+   "icon": "folder"
+  },
+  {
+   "id": "history",
+   "group": "Setup",
+   "label": "Revisions",
+   "title": "Revisions",
+   "blocks": [
+    {
+     "type": "updates",
+     "title": "Dashboard revisions",
+     "items": [
+      {
+       "date": "2026-12-14",
+       "title": "Revision 2",
+       "sections": [
+        {
+         "title": "Changed",
+         "items": [
+          "Rebuilt as an app: views, search, detail drawer, light and dark appearance",
+          "Added the Timeline view from WBS dates, milestones and dependencies",
+          "Added the executive summary to the Executive view; greener light theme"
+         ]
+        }
+       ]
+      },
+      {
+       "date": "2026-12-14",
+       "title": "Revision 1",
+       "sections": [
+        {
+         "title": "Changed",
+         "items": [
+          "First build from the repository's files as of 16:20"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "icon": "clock"
+  }
+ ]
+}

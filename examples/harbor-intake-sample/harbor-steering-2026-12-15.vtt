@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:09.500
+<v Christopher Sullivan>Morning, everyone. Thanks for making time. Three things today: the rollout plan, data mapping, and UAT.
+
+00:00:10.000 --> 00:00:13.500
+<v Marcus Bell>I've got a hard stop at the half hour, so let's start with the rollout.
+
+00:00:14.000 --> 00:00:21.000
+<v Christopher Sullivan>Will do. One intro first. Dana Ruiz joined us from Northbeam this week. Dana, want to say hello?
+
+00:00:21.500 --> 00:00:31.000
+<v Dana Ruiz>Hi, all. I'm the integration lead on the Northbeam side, so anything that touches the fulfillment API comes through me. Lee stays on as your account manager.
+
+00:00:31.500 --> 00:00:37.000
+<v Christopher Sullivan>Welcome aboard. Okay, the rollout. Priya, you had a recommendation.
+
+00:00:37.500 --> 00:00:52.000
+<v Priya Shah>Yeah. Cutting over every region in one weekend is a lot of risk in one shot. We'd like to split it. Wave one is the two smallest regions, wave two is everything else, about three weeks later.
+
+00:00:52.500 --> 00:00:55.000
+<v Marcus Bell>What does that do to the end date?
+
+00:00:55.500 --> 00:01:03.000
+<v Priya Shah>Final cutover moves out about two weeks. But wave one gives us a real rehearsal with live orders.
+
+00:01:03.500 --> 00:01:08.000
+<v Marcus Bell>I'm comfortable with that trade. Let's go with two waves.
+
+00:01:08.500 --> 00:01:17.000
+<v Christopher Sullivan>Okay, that's a decision: go-live moves to a two-wave rollout. And a schedule change: final cutover moves out about two weeks. I'll send a revised cutover plan to steering that reflects it.
+
+00:01:17.500 --> 00:01:19.000
+<v Marcus Bell>Thanks.
+
+00:01:20.000 --> 00:01:23.000
+<v Christopher Sullivan>Tom, data mapping.
+
+00:01:23.500 --> 00:01:33.000
+<v Tom Alvarez>We started the order schema mapping on Monday. About a third of the tables are done. The returns tables are the messy part, as expected.
+
+00:01:33.500 --> 00:01:37.000
+<v Christopher Sullivan>Good. So mapping is properly in progress now.
+
+00:01:37.500 --> 00:01:44.000
+<v Grace Kim>On UAT, our side is ready, but we still don't have credentials for the Northbeam sandbox.
+
+00:01:44.500 --> 00:01:51.000
+<v Dana Ruiz>That one's on me. I'll confirm the UAT environment and get you credentials by Friday.
+
+00:01:51.500 --> 00:01:53.000
+<v Grace Kim>Perfect, thank you.
+
+00:01:54.000 --> 00:02:06.000
+<v Priya Shah>One more thing to flag. Northbeam's API has rate limits, and at full data volume the cutover load could hit them. That could slow down the data cutover.
+
+00:02:06.500 --> 00:02:12.000
+<v Dana Ruiz>We can sometimes raise limits for a migration, but I'd need to check what's possible.
+
+00:02:12.500 --> 00:02:14.500
+<v Marcus Bell>Is that a big deal?
+
+00:02:15.000 --> 00:02:21.000
+<v Priya Shah>Could be, depending on the numbers. Somebody should own figuring that out.
+
+00:02:21.500 --> 00:02:25.000
+<v Christopher Sullivan>Agreed. Let's come back to who owns it.
+
+00:02:25.500 --> 00:02:29.000
+<v Tom Alvarez>Totally unrelated, but did anyone hear if the coffee machine on four got fixed?
+
+00:02:29.500 --> 00:02:31.000
+<v Grace Kim>It did not.
+
+00:02:31.500 --> 00:02:41.000
+<v Christopher Sullivan>Noted for the record. Okay, recap: two-wave rollout, Dana gets UAT credentials to Grace by Friday, and I'll send the revised cutover plan. Thanks, everyone.
