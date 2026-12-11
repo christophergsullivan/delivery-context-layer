@@ -44,9 +44,16 @@ Assume a session is governed when the session's own instructions say so.
 - **GitHub Issues** in the `harbor-demo` repository is the source of truth for work items.
   In this demo it stands in for the program's work management system (Azure DevOps or Jira in a real program).
   The agent may add a comment and change a `status:` label **after approval**. It never creates, closes or deletes issues.
-- **Write-back route:** the browser. Open the issue on github.com in the built-in browser, add the comment,
-  then change the label from the issue's Labels menu (remove the old `status:` label, add the new one).
-  Touch only the approved issue. Never change any other issue, repository, setting or account.
+- **Write-back route.** Try these in order and use the first one that works.
+  1. **GitHub API.** In Claude, if `christophergsullivan/harbor-demo` is not attached to this session, attach it with push access first.
+     In OpenCode, use the `gh` command line on this computer. Add the comment
+     (`gh api -X POST repos/christophergsullivan/harbor-demo/issues/<n>/comments -f body="<comment>"`),
+     remove the old label (`gh api -X DELETE repos/christophergsullivan/harbor-demo/issues/<n>/labels/<old label>`),
+     then add the new one (`gh api -X POST repos/christophergsullivan/harbor-demo/issues/<n>/labels -f 'labels[]=<new label>'`).
+  2. **The built-in browser.** Open the issue on github.com, add the comment, then change the label from the
+     issue's Labels menu (remove the old `status:` label, add the new one).
+  - After either route, read the issue back and confirm its label before you report the write-back as done.
+  - Touch only the approved issue. Never change any other issue, repository, setting or account.
 - `07-execution/work-items.md` mirrors GitHub. Update the mirror whenever a write-back happens.
 
 ## Command: "Process intake"
@@ -81,8 +88,8 @@ Reply with what to approve, edit or hold.
 4. When the reply comes:
    - Write approved items to their files with the next free ID (R-, A-, I-, D-, C-).
    - Add new contacts to `02-stakeholders/contacts.md`, and to `02-stakeholders/stakeholder-map.md` with their stance.
-   - For approved work item updates: in the browser, comment on the GitHub issue, change its `status:` label, and update the mirror.
-   - If the browser can't reach GitHub, write everything else, log the write-back as pending, and say so in the confirmation line.
+   - For approved work item updates: comment on the GitHub issue and change its `status:` label by the write-back route, then update the mirror.
+   - If neither route reaches GitHub, write everything else, log the write-back as pending, and say so in the confirmation line.
    - Do not write held items anywhere except the log.
    - If the request also asked to update the dashboard, refresh it now from the files as they stand
      (steps 1 and 3 of "Refresh the dashboard"). The approval already given covers it: no second readback.
