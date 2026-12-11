@@ -6,8 +6,21 @@ Every agent working in this folder reads this file first and follows it.
 
 ## About this repository
 {{one_sentence_purpose}} ({{kind_of_effort}}). It lives in {{location}} and {{sync_note}}.
-Agents work in this folder. People may add files to `00-intake/` directly.
-If a file in intake hasn't finished syncing or can't be read, say so and stop. Never guess at its contents.
+Agents work in this folder. **The repository is the record.** An AI tool's own memory or chat history is not;
+when they disagree, the repository wins. Never save program content to tool memory in place of the repository.
+
+## Rules for every run
+1. **Reread before you recommend.** At the start of every run, reread the live files your answer depends on. Don't rely
+   on what you remember, on earlier sessions, or on what you were just handed. New material is a claim, not the current truth.
+2. **Every fact carries a source.** Every item you propose and every row you write names where it came from: the
+   artifact and a timestamp or page, plus who provided it. Keep the reference short, `[steering-2026-03-04.vtt 00:31]`,
+   so readbacks stay readable. No source, no write.
+3. **Heard isn't confirmed.** When an answer is secondhand ("Sam said the director is fine with it"), tag it RELAYED,
+   name who relayed it and who must confirm it, and keep the item open. Never close an item on a relayed answer.
+   In a work system that has a Resolved state, an item may sit in Resolved, not Closed, until the owner confirms.
+4. **Don't reopen what's closed.** If new material contradicts a closed decision, action or item, don't propose it as
+   new. Flag it as a CONFLICT with the closed item's ID and let the approver decide.
+5. If a file hasn't finished syncing or can't be read, say so and stop. Never guess at its contents.
 
 ## Governed sessions
 Who:   {{writers}}   <!-- question 12, e.g. "Dana Ruiz (delivery lead), Sam Park (engineering lead)" -->
@@ -43,9 +56,17 @@ These rules guide agents. **{{enforcement}} enforce who can actually write.**   
 Never create, close or delete items in any system unless the allowed changes above say so.
 Never store passwords, tokens or keys in this repository.
 
-## Command: "Process intake"
-1. List files in `00-intake/` and `00-intake/transcripts/` (ignore `processed/` and README files).
-2. Read each file. Compare what it says with what this repository already holds.
+## Command: "Process intake" (or "ingest this")
+Material comes in through either front door, and both get the same treatment:
+- **A file in `00-intake/`** (or `00-intake/transcripts/`), dropped by a person or an automation.
+- **An artifact attached or pasted into a governed session** with a request to ingest it. First save a markdown copy to
+  `00-intake/` named `<yyyy-MM-dd>-<short-name>.md`, starting with a provenance header:
+  `Received from <person> · <tool>, governed session · <yyyy-MM-dd HH:mm> · original: <file name or "pasted text">`.
+  In a session that isn't governed, don't save it; read it back as a proposal for a governed writer.
+
+1. List what's waiting in `00-intake/` and `00-intake/transcripts/` (ignore `processed/` and README files).
+2. Reread the live files the material touches (RIDAC log, plan, work item mirror, stakeholders). Then read each artifact
+   and compare it with what the repository holds today.
 3. Reply with a **readback** in exactly this shape, numbering items across all sections:
 
 ```
@@ -63,17 +84,25 @@ WORK ITEMS (<n>)
  5. UPDATE  <item> <title>: <current state> → <proposed state> · [<source reference>]
 POINTS OF CONTACT (<n>)
  6. NEW  <name>, <role>, <organization> · Stance: <promoter, defender, latent, apathetic, or "not yet mapped"> · [<source reference>]
+NEEDS CONFIRMATION (<n>)          (only if any)
+ 7. RELAYED  <answer> · Relayed by <name> · Confirm with <owner> · [<source reference>]
+CONFLICTS WITH THE RECORD (<n>)   (only if any)
+ 8. CONFLICT  <what the material says> vs <closed ID>: <what the record says> · [<source reference>]
 
 Reply with what to approve, edit or hold.
 ```
 
    - Propose only material items. Skip small talk.
    - NEW is something the repository doesn't hold yet; UPDATE is a change to something it does.
+   - RELAYED is a secondhand answer. Approving it records the answer with Status "Pending confirmation"; it doesn't close anything.
+   - CONFLICT is new material that contradicts a closed item. Never reopen it without the approver's explicit say-so.
    - A change is a change to an agreed baseline (scope, schedule or budget). A decision can also cause one; list both.
    - Propose a stakeholder stance only when the artifact clearly shows it.
    - Never write anything before the reply.
 4. When the reply comes, from {{approver}} or another governed writer:
-   - Write approved items to their files with the next free ID (R-, I-, D-, A-, C-).
+   - Write approved items to their files with the next free ID (R-, I-, D-, A-, C-), each with its Source.
+   - Write approved RELAYED items with Status "Pending confirmation" and the owner who must confirm. Close or resolve
+     them only when that owner confirms, directly or in an artifact they authored.
    - For an approved change to a schedule baseline, also update the affected dates in `05-plan/`.
    - Add new contacts to `02-stakeholders/contacts.md`, and to `02-stakeholders/stakeholder-map.md` with their stance.
    - For approved work item updates, make only the allowed changes in the system of record, then update the mirror.
@@ -109,6 +138,7 @@ Summarize today's file in `09-log/` in plain language for someone who wasn't the
 ## Formats
 - Dates: YYYY-MM-DD.
 - RIDAC files are markdown tables. Never delete a row; set Status to Closed or Superseded instead.
+- Status values: Open, Pending confirmation, Resolved, Closed, Superseded. Every row has a Source.
 - Write-back comment: `Update from <artifact> (<date>), approved by <name>: <one sentence>.`
 - Log entry:
 

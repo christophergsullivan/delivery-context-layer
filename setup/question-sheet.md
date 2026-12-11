@@ -30,8 +30,9 @@ and tells you how many are answered, skipped and still open.
 9. **Sponsor.** Who sponsors the effort and makes the final call on scope, schedule and budget?
 10. **Key leads.** Who leads each area (engineering, product, design, data, quality, operations, change management)?
     Names and roles.
-11. **Who approves the record?** Who decides what goes into the repository when the agent proposes updates?
-    (Usually the delivery lead, with the sponsor for changes to scope, schedule or budget.)
+11. **Who approves the record, and who confirms?** Who decides what goes into the repository when the agent proposes
+    updates? (Usually the delivery lead, with the sponsor for changes to scope, schedule or budget.) And for each kind of
+    answer (scope, technical, vendor, budget), who can confirm it with authority? Secondhand answers stay open until they do.
 12. **Who may write through an agent?** Which people may run sessions that write to the repository, and with which AI tools?
     Everyone else reads and proposes.
 13. **Read-only audiences.** Is there anyone who should read the repository but never write to it (executives, partners, auditors)?

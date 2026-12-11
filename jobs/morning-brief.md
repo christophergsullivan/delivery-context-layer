@@ -15,7 +15,7 @@ Read:
 - today's meetings from `02-stakeholders/comms-plan.md`.
 
 Write a brief of no more than 12 lines, in plain sentences, in this order:
-1. **Waiting for you:** new intake files and anything held for an owner.
+1. **Waiting for you:** new intake files, anything held for an owner, and items pending confirmation by their owner.
 2. **What moved:** yesterday's writes and work item changes.
 3. **Due or overdue:** actions due today or past due, with owners.
 4. **Drift:** anything the work system says that the mirror doesn't, or the reverse.

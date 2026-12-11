@@ -8,6 +8,16 @@ This repository lives in OneDrive, in `Harbor/harbor-program`, and syncs to each
 Agents work in the synced folder. People may add files to `00-intake/` from OneDrive on the web.
 If a file in intake hasn't finished syncing or can't be read, say so and stop. Never guess at its contents.
 
+## Rules for every run
+1. **The repository is the record.** Tool memory or chat history is not; when they disagree, the repository wins.
+2. **Reread before you recommend.** Reread the live files your answer depends on at the start of every run.
+3. **Every fact carries a source**, kept short: `[harbor-steering-2026-12-15.vtt 00:31]`.
+4. **Heard isn't confirmed.** Tag secondhand answers RELAYED, name who must confirm, and keep the item open
+   ("Pending confirmation") until that person does.
+5. **Don't reopen what's closed.** New material that contradicts a closed item is flagged as a CONFLICT for the approver.
+6. **Two front doors.** A file in `00-intake/`, or an artifact attached in a governed session. For an attached one, save a
+   markdown copy to `00-intake/` with a provenance header (from whom, tool, date and time, original name), then process it.
+
 ## Governed sessions
 Who:   Christopher Sullivan (program lead), Priya Shah (engineering lead), Marcus Bell (sponsor)
 Tools: Claude, OpenCode agent

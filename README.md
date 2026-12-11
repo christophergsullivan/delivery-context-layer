@@ -27,7 +27,8 @@ writes and how new information gets in. Any AI tool can then read it and, with y
 3. **Approve the readback.** The agent plays back what it heard and proposes your repository, connections, schedules and
    dashboard. Nothing is written until you approve.
 
-Then use it: drop a meeting transcript or tracker into `00-intake/`, say **"Process intake"**, and approve what lands.
+Then use it: drop a meeting transcript or tracker into `00-intake/` and say **"Process intake"**, or hand it straight to
+your agent in a governed session and say **"Ingest this"**. Either way you approve what lands.
 
 ## What you get
 
@@ -46,8 +47,8 @@ Then use it: drop a meeting transcript or tracker into `00-intake/`, say **"Proc
 
 ## Principles
 
-The short version: **decide who writes, up front. Instructions aren't permissions. Read back before you write. Log
-every write. Never invent.** The long version is in [`docs/principles.md`](docs/principles.md).
+The short version: **decide who writes, up front. Instructions aren't permissions. Read back before you write. Every
+fact carries a source. Heard isn't confirmed. Reread before you recommend. Log every write. Never invent.** The long version is in [`docs/principles.md`](docs/principles.md).
 
 ## What's in this repository
 

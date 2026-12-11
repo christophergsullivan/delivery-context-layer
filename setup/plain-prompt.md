@@ -25,8 +25,12 @@ how changes get in.
    day), `10-skills/` (with `jobs/`). Fill files from my answers; leave tables empty rather than guess.
 5. In `AGENTS.md`, write: who may write and through which tools; who approves; what enforces access; what lives where;
    each system of record with the exact changes allowed after approval; a "Process intake" command that reads files
-   in `00-intake/`, replies with a numbered readback (risks, actions, decisions, changes, work items, contacts; each
-   NEW or UPDATE with its source) and writes only what I approve; and a dated log entry for every write and hold.
+   in `00-intake/` (or anything I attach in a governed session, saved first as markdown with who, when and where it came
+   from), replies with a numbered readback (risks, actions, decisions, changes, work items, contacts; each NEW or UPDATE
+   with a short source) and writes only what I approve; and a dated log entry for every write and hold. Add these rules:
+   reread the live files before every recommendation; every fact carries a source; secondhand answers are tagged RELAYED
+   and stay open until their owner confirms; new material that contradicts a closed item is flagged as a CONFLICT, never
+   reopened on its own; and the repository, not any tool's memory, is the record.
 6. Help me connect my systems, set up any Teams transcript flow (a scheduled Power Automate flow that finds each
    meeting by its meeting ID and saves new transcripts to `00-intake/transcripts/`), and set up the scheduled jobs I chose.
 7. Finish with how to use it tomorrow, what's live and what's pending, the open questions, and one reminder: agent
@@ -66,8 +70,9 @@ and tells you how many are answered, skipped and still open.
 9. **Sponsor.** Who sponsors the effort and makes the final call on scope, schedule and budget?
 10. **Key leads.** Who leads each area (engineering, product, design, data, quality, operations, change management)?
     Names and roles.
-11. **Who approves the record?** Who decides what goes into the repository when the agent proposes updates?
-    (Usually the delivery lead, with the sponsor for changes to scope, schedule or budget.)
+11. **Who approves the record, and who confirms?** Who decides what goes into the repository when the agent proposes
+    updates? (Usually the delivery lead, with the sponsor for changes to scope, schedule or budget.) And for each kind of
+    answer (scope, technical, vendor, budget), who can confirm it with authority? Secondhand answers stay open until they do.
 12. **Who may write through an agent?** Which people may run sessions that write to the repository, and with which AI tools?
     Everyone else reads and proposes.
 13. **Read-only audiences.** Is there anyone who should read the repository but never write to it (executives, partners, auditors)?

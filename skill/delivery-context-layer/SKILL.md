@@ -30,4 +30,6 @@ before writing, then the build.
 - Agent instructions guide behavior; the location's permissions enforce access. Say so once, plainly.
 - Rules collect, AI proposes, people approve. Nothing scheduled writes to the record without approval.
 - No passwords, tokens or keys in any file.
+- The repositories you build carry the run rules from the starter `AGENTS.md`: reread before you recommend, every fact
+  carries a source, heard isn't confirmed, don't reopen what's closed, and the repository (not tool memory) is the record.
 - Don't score the setup or rate its maturity.

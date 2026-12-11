@@ -73,8 +73,9 @@ When they approve:
    - formats, IDs and the log entry.
 5. **Record the rhythm.** Put meetings (28) in `02-stakeholders/comms-plan.md`, reporting audiences (34) in
    `08-reporting/README.md`, and milestones (37) in `05-plan/milestones.md`.
-6. **Seed it** (38). Ask them to drop two or three artifacts into `00-intake/`, run "Process intake" once, and let them
-   approve the readback. This shows them the loop on their own material.
+6. **Seed it** (38). Ask them for two or three artifacts, dropped into `00-intake/` or attached right here in this
+   session, then run "Process intake" once and let them approve the readback. This shows them the loop on their own
+   material. Point out the source on every item, and any RELAYED or CONFLICT items.
 
 ## Step 6: Connections, transcripts and schedules
 
