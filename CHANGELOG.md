@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.2.1 · safer dashboard refreshes, chained runs
+
+- **Dashboard refreshes no longer edit the HTML by hand.** `build.py` gains a refresh mode,
+  `python build.py dashboard.json dashboard.html`, that swaps only the JSON block, checks the result and leaves the old
+  file untouched if a check fails. It now ships in the starter's and the example's `08-reporting/dashboard/` folders,
+  and every "Refresh the dashboard" command uses it. A hand rebuild damaged a dashboard in testing.
+- **Chain runs into a daily schedule.** `jobs/README.md` shows how to tell your agent, in plain language, which jobs run
+  every weekday and in what order, ending with a dashboard refresh.
+- **Write-back in the Harbor example:** the GitHub API first, the browser as a fallback, and the issue read back to
+  confirm its label before the change is reported done.
+
 ## v0.2.0 · lessons from running it
 
 - **Two front doors, one process.** Artifacts can come in through `00-intake/` or be attached in a governed session; the

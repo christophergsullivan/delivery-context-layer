@@ -97,7 +97,8 @@ If they asked for one (40), build it from `../dashboard/`:
 1. Draft `08-reporting/dashboard/dashboard.json` from the repository: a status view first, one view per reporting
    audience (34), a timeline when the plan has dates, the RIDAC log, stakeholders, systems and access, and revisions.
    Every view lists the files it's built from. Set `theme.mode` from answer 40.
-2. Build `dashboard.html` by putting the JSON into `../dashboard/dashboard-template.html` (see `../dashboard/README.md`).
+2. Build `dashboard.html` by putting the JSON into `../dashboard/dashboard-template.html` (see `../dashboard/README.md`),
+   and leave `build.py` in `08-reporting/dashboard/` for later refreshes.
 3. Add the "Refresh the dashboard" command and the executive-summary rule to AGENTS.md (both are in the starter).
 
 ## Step 8: Hand-off

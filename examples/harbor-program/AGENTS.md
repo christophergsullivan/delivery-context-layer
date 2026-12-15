@@ -104,8 +104,10 @@ Reply with what to approve, edit or hold.
    `07-execution/work-items.md`, and its milestones and dependencies from `05-plan/`. Set `meta.asOf` to the date of the
    latest file in `09-log/`; the Timeline's "today" line uses it. Keep the JSON shape documented at the top of `dashboard.html`.
 2. Read back what would change in the dashboard, view by view. Never write before the reply.
-3. On approval: update `dashboard.json`, add a revision to the Revisions view, and rebuild `dashboard.html`
-   by replacing only the JSON inside its `<script type="application/json" id="ctx">` block.
+3. On approval: update `dashboard.json`, add a revision to the Revisions view, and rebuild `dashboard.html` by running
+   `python build.py dashboard.json dashboard.html` in `08-reporting/dashboard/`. Never edit the HTML by hand. If Python
+   isn't available, replace only the JSON inside its `<script type="application/json" id="ctx">` block, escaping every
+   `</` as `<\/`, and change nothing else. If the build reports a failed check, stop and say so.
 4. Log it in `09-log/<today>.md` like any other write.
 
 ## Rule: the executive summary

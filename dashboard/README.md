@@ -23,7 +23,9 @@ The agent owns `dashboard.json`. The HTML is the template with that JSON inside 
    updates, gantt).
 2. It builds `dashboard.html` with `python build.py dashboard.json dashboard-template.html dashboard.html`, or by hand:
    replace the line `__DASHBOARD_JSON__` with the JSON, escaping every `</` as `<\/`.
-3. On later refreshes it replaces only the JSON inside the `ctx` block, after a readback, and logs the write.
+3. On later refreshes, after a readback, it runs `python build.py dashboard.json dashboard.html`. That swaps only the
+   JSON inside the `ctx` block, checks the result, and leaves the old file untouched if a check fails. Agents should
+   never rewrite the HTML by hand: a hand rebuild is the most common way a dashboard gets damaged.
 
 ## Making it yours
 

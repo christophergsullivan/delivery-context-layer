@@ -117,8 +117,10 @@ Reply with what to approve, edit or hold.
 1. Read `08-reporting/dashboard/dashboard.json`, then the files each view lists under `sources`. Set `meta.asOf` to the
    date of the latest file in `09-log/`. Keep the JSON shape documented at the top of `dashboard.html`.
 2. Read back what would change, view by view. Never write before the reply.
-3. On approval: update `dashboard.json`, add a revision, and rebuild `dashboard.html` by replacing only the JSON inside
-   its `<script type="application/json" id="ctx">` block.
+3. On approval: update `dashboard.json`, add a revision, and rebuild `dashboard.html` by running
+   `python build.py dashboard.json dashboard.html` in `08-reporting/dashboard/`. Never edit the HTML by hand. If Python
+   isn't available, replace only the JSON inside its `<script type="application/json" id="ctx">` block, escaping every
+   `</` as `<\/`, and change nothing else. If the build reports a failed check, stop and say so.
 4. Log it like any other write.
 
 ## Rule: the executive summary
